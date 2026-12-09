@@ -24,6 +24,12 @@ Cafe24 AI Space를 Claude Code에서 **대화만으로** 사용할 수 있는 �
 
 Claude Code 터미널에서 아래 명령을 순서대로 입력하세요.
 
+> Claude Code 2.1.275 이상에서는 Step 1과 Step 2를 한 줄로 할 수 있습니다.
+>
+> ```
+> /plugin install cafe24-aispace --marketplace cafe24-aispace/aispace-claude-plugin
+> ```
+
 ### Step 1. Marketplace 등록
 
 ```
@@ -90,7 +96,7 @@ claude
 | `deploy_project` | 새 프로젝트 배포 |
 | `update_project` | 기존 프로젝트 코드 업데이트/재시작 |
 | `backup_project` | 백업 생성 (DB 덤프 포함) |
-| `project_upload` | 파일 업로드 (curl 우선, 대용량용) |
+| `project_upload` | 파일 업로드 (업로드 세션, 대용량용) |
 | `upload_json` | JSON 인라인 업로드 (소형) |
 | `project_env` | 환경변수 조회/설정/삭제 |
 | `project_option` | 런타임/DB 옵션 추가·변경 |
@@ -111,7 +117,7 @@ claude
 커피숍 홈페이지 만들어서 배포해줘
 my-blog 상태 보여줘
 my-blog에서 500 에러 나는데 로그 분석해줘
-my-blog 환경변수에 API_KEY=xxx 추가해줘
+my-blog 환경변수에 API_KEY=YOUR_API_KEY 추가해줘
 my-blog 백업해줘
 내 GitHub 저장소 연결해서 자동 배포 설정해줘
 어제 버전으로 롤백해줘
@@ -159,6 +165,21 @@ Go, Java, Rust는 현재 미지원입니다.
 **공간(Space) 부족**
 
 `list_my_spaces`로 빈 공간을 확인하고, 없으면 [AI Space 웹콘솔](https://hosting.cafe24.com/?controller=new_product_page&page=ai-space)에서 추가 신청하세요.
+
+## 데이터 처리와 개인정보
+
+이 플러그인에는 훅(hook)이나 실행 스크립트가 없고, 사용자 컴퓨터의 자격 증명이나 환경변수를 읽지 않습니다. 모든 작업은 카페24 AI SPACE MCP 서버(`https://aih-proxy.cafe24.com/mcp`)를 거치며, 그 밖의 곳으로 데이터를 보내지 않습니다.
+
+| 보내는 데이터 | 보내는 곳 | 보내는 때 |
+|---|---|---|
+| Cafe24 계정 인증(OAuth 2.0) | 카페24 로그인 화면(브라우저) | `/mcp`에서 처음 인증할 때 |
+| 배포할 프로젝트 파일 | `aih-proxy.cafe24.com` (업로드 세션 주소) | 배포하거나 코드를 업데이트할 때 |
+| 사용자가 지정한 환경변수 값 | `aih-proxy.cafe24.com` | 환경변수를 설정할 때 |
+| GitHub 저장소 연결 요청 | `aih-proxy.cafe24.com`, GitHub App 설치는 `github.com` | GitHub 저장소를 연결할 때 |
+
+- 백업 다운로드 주소는 AI SPACE가 발급하며 7일 동안 유효합니다.
+- 개인정보 처리: [카페24 개인정보처리방침 (Privacy Policy)](https://www.cafe24.com/agreement/privacy-policy.html)
+- 이용약관: [카페24 이용약관 (Terms of Service)](https://www.cafe24.com/agreement/member.html)
 
 ## 요구사항
 

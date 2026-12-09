@@ -30,7 +30,7 @@ AI Space 프로젝트의 환경변수를 조회·설정·삭제합니다.
 #### 설정
 
 ```
-project_env(action: "set", env_vars: {"API_KEY": "your-api-key", "DEBUG": "false"})
+project_env(action: "set", env_vars: {"API_KEY": "YOUR_API_KEY", "DEBUG": "false"})
 ```
 
 - 여러 변수를 한 번에 설정 가능

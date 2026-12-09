@@ -12,7 +12,7 @@ argument-hint: "[프로젝트 설명 또는 요청사항]"
 | 방식 | 설명 | 주요 도구 |
 |------|------|-----------|
 | A. 자연어 생성 | 대화로 코드 생성 후 배포 | `aispace_files/{name}/`에 생성 → `project_upload` |
-| B. 로컬 파일 업로드 | 로컬 프로젝트를 직접 업로드 | `project_upload` (curl 우선) |
+| B. 로컬 파일 업로드 | 로컬 프로젝트를 직접 업로드 | `project_upload` (업로드 세션) |
 | C. GitHub 연동 | 외부 저장소 연결, push 시 자동 배포 | `/cafe24-aispace:github-connect` 워크플로우로 전환 |
 
 ## 워크플로우
@@ -40,7 +40,7 @@ argument-hint: "[프로젝트 설명 또는 요청사항]"
 
 ### 4. 파일 업로드 (B/C 방식)
 
-**curl 우선 정책**: curl 업로드 시도 → 실패 시에만 `upload_json` 사용.
+**업로드 세션 우선**: `project_upload` 세션이 알려 준 업로드 주소로 파일을 보내고, 실패할 때만 `upload_json` 사용.
 
 - 파일 >10개 OR 단일 >3MB OR 합계 >5MB → archive 모드 (tar.gz)
 - `upload_json` 제한: ≤10개 / 개별 ≤3MB / 합계 ≤5MB
@@ -67,7 +67,7 @@ argument-hint: "[프로젝트 설명 또는 요청사항]"
 ## 주의사항
 
 - **Dockerfile 생성 금지**: 런타임 이미지 기반 배포. Dockerfile / docker-compose.yml 등을 생성하지 마세요
-- **DB 환경변수 하드코딩 금지**: `os.getenv()` / `getenv()` 등으로 환경변수를 읽도록 코드를 작성하세요
+- **DB 접속 정보 하드코딩 금지**: 배포할 앱 코드가 서버가 주입한 DB 환경변수를 읽도록 작성하세요
 - **영속 데이터 경로**: 업로드, DB 파일 등은 반드시 `/app/user_data/` 하위에 저장
 
 ## 도구 매핑

@@ -1,6 +1,7 @@
 {
   "name": "cafe24-aispace",
-  "version": "1.1.0",
+  "displayName": "Cafe24 AI SPACE",
+  "version": "1.2.0",
   "description": "Deploy and manage web projects on Cafe24 AI Space directly from Claude Code. Supports Node.js, Python, PHP, and static sites with MySQL/PostgreSQL/SQLite/Redis. OAuth 2.0 auto-auth — no API keys required.",
   "author": {
     "name": "Cafe24 Corp.",
@@ -10,6 +11,11 @@
   "homepage": "https://hosting.cafe24.com/?controller=new_product_page&page=ai-space",
   "repository": "https://github.com/cafe24-aispace/aispace-claude-plugin",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://aispacedocs-docs.mycafe24.ai/",
+  "supportUrl": "https://github.com/cafe24-aispace/aispace-claude-plugin/issues",
+  "privacyPolicyUrl": "https://www.cafe24.com/agreement/privacy-policy.html",
+  "termsOfServiceUrl": "https://www.cafe24.com/agreement/member.html",
   "keywords": [
     "cafe24",
     "aispace",
