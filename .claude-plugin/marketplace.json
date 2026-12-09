@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-plugin-marketplace.json",
   "name": "cafe24-aispace-marketplace",
   "description": "Cafe24 AI Space official plugins — deploy, manage, and monitor web projects from Claude Code.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": {
     "name": "Cafe24 Corp.",
     "email": "aispace@cafe24corp.com",
@@ -13,7 +13,7 @@
       "name": "cafe24-aispace",
       "description": "Deploy and manage web projects on Cafe24 AI Space from Claude Code (OAuth 2.0, no API keys).",
       "source": "./",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": { "name": "Cafe24 Corp." },
       "homepage": "https://hosting.cafe24.com/?controller=new_product_page&page=ai-space",
       "license": "MIT",

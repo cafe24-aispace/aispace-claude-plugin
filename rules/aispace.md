@@ -5,7 +5,7 @@
 ## 금지 사항
 
 - **Dockerfile / docker-compose 생성 금지** — AI Space가 컨테이너를 자동 관리
-- **`.env`에 DB credentials 직접 작성 금지** — 서버가 자동 주입
+- **설정 파일에 DB 접속 정보 직접 작성 금지** — 서버가 자동 주입
 - **업데이트 목적의 delete 후 재배포 금지** — `update_project` 또는 `project_upload(update=true)` 사용
 - **`DB_USERNAME` 사용 금지** — 반드시 `DB_USER` 사용 (서버 주입 변수명)
 
